@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王鑫 · Wang Xin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0a0a0a;--white:#fafafa;--g50:#f5f5f7;--g100:#e8e8ed;--g200:#d2d2d7;--g400:#86868b;--g600:#424245;--g800:#1d1d1f;--blue:#0071e3;--sans:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;--serif:'Noto Serif SC',serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--black);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+nav{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(250,250,250,0.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--g100)}
+.nav-logo{font-size:15px;font-weight:500;color:var(--black);text-decoration:none}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:12px;color:var(--g600);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--black)}
+#hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 24px;background:var(--white);position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,113,227,0.05) 0%,transparent 70%);pointer-events:none}
+.hero-label{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:20px;opacity:0;animation:fadeUp 0.7s 0.1s ease forwards}
+.hero-name{font-family:var(--serif);font-size:clamp(52px,10vw,110px);font-weight:300;line-height:1;letter-spacing:-0.02em;color:var(--g800);margin-bottom:10px;opacity:0;animation:fadeUp 0.8s 0.2s ease forwards}
+.hero-name-en{font-size:clamp(13px,2vw,18px);font-weight:300;color:var(--g400);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:36px;opacity:0;animation:fadeUp 0.8s 0.3s ease forwards}
+.hero-bio{font-size:clamp(16px,2.2vw,21px);font-weight:300;color:var(--g600);max-width:580px;line-height:1.75;margin-bottom:48px;opacity:0;animation:fadeUp 0.8s 0.45s ease forwards}
+.hero-bio em{font-style:normal;color:var(--black);font-weight:400}
+.hero-bio .en{font-size:0.8em;color:var(--g400);display:block;margin-top:8px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.8s 0.6s ease forwards}
+.btn{display:inline-flex;align-items:center;padding:12px 26px;border-radius:980px;font-size:14px;font-weight:400;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;font-family:var(--sans)}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:#0077ed;transform:translateY(-1px)}
+.btn-o{background:transparent;color:var(--blue);border:1px solid var(--g200)}.btn-o:hover{border-color:var(--g400);transform:translateY(-1px)}
+.divider{height:1px;background:var(--g100);max-width:900px;margin:0 auto}
+.sec{padding:80px clamp(20px,5vw,60px);max-width:900px;margin:0 auto}
+.sec-hd{display:flex;align-items:baseline;gap:16px;margin-bottom:52px}
+.sec-num{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--g400);flex-shrink:0;font-weight:500;min-width:32px}
+.sec-ttl{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:300;letter-spacing:-0.02em;color:var(--g800)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-text{font-size:15px;font-weight:300;color:var(--g600);line-height:1.9}
+.about-text p{margin-bottom:16px}
+.about-text strong{color:var(--black);font-weight:500}
+.belief-item{padding:16px 0;border-top:1px solid var(--g100)}
+.belief-item:last-child{border-bottom:1px solid var(--g100)}
+.b-num{font-size:11px;color:var(--g400);letter-spacing:0.1em;margin-bottom:5px}
+.b-text{font-size:14px;color:var(--black);font-weight:500;line-height:1.5}
+.b-en{font-size:12px;color:var(--g400);margin-top:3px;font-style:italic}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sk-card{background:var(--g50);padding:32px 24px;transition:background 0.2s;position:relative;overflow:hidden}
+.sk-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.sk-card:hover{background:var(--g100)}.sk-card:hover::after{transform:scaleX(1)}
+.sk-icon{font-size:20px;margin-bottom:16px;display:block;color:var(--blue)}
+.sk-name{font-size:14px;font-weight:500;color:var(--black);margin-bottom:3px}
+.sk-en{font-size:10px;color:var(--g400);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.sk-desc{font-size:13px;color:var(--g600);line-height:1.6;font-weight:300}
+.exp-item{display:grid;grid-template-columns:140px 1fr;gap:36px;padding:36px 0;border-top:1px solid var(--g100)}
+.exp-item:last-child{border-bottom:1px solid var(--g100)}
+.exp-period{font-size:12px;color:var(--g400);padding-top:3px;line-height:1.6}
+.exp-role{font-size:16px;font-weight:500;color:var(--black);margin-bottom:3px}
+.exp-co{font-size:13px;color:var(--g400);margin-bottom:10px}
+.exp-desc{font-size:13px;color:var(--g600);line-height:1.75;font-weight:300}
+#philosophy{background:var(--g800);padding:90px clamp(20px,6vw,80px)}
+.phil-inner{max-width:900px;margin:0 auto}
+.phil-q{font-family:var(--serif);font-size:clamp(22px,4vw,48px);font-weight:300;line-height:1.3;color:#f5f5f7;margin-bottom:14px;max-width:800px;letter-spacing:-0.01em}
+.phil-qen{font-size:clamp(13px,1.8vw,17px);font-weight:300;color:#86868b;max-width:660px;line-height:1.7;margin-bottom:64px}
+.phil-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px}
+.phil-card{background:#111;padding:30px 24px;border-top:1px solid #333;transition:background 0.2s}
+.phil-card:hover{background:#161616}
+.ph-num{font-size:10px;color:#555;letter-spacing:0.15em;margin-bottom:14px;font-weight:500}
+.ph-ttl{font-size:14px;font-weight:500;color:#f5f5f7;margin-bottom:5px}
+.ph-en{font-size:10px;color:#555;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.ph-txt{font-size:13px;color:#86868b;line-height:1.7;font-weight:300}
+#contact{padding:100px clamp(20px,5vw,60px);text-align:center;background:var(--white)}
+.ct-head{font-family:var(--serif);font-size:clamp(30px,5vw,56px);font-weight:300;letter-spacing:-0.02em;color:var(--g800);margin-bottom:12px}
+.ct-sub{font-size:15px;color:var(--g400);margin-bottom:44px;font-weight:300}
+.ct-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.ct-link{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--g200);border-radius:980px;font-size:13px;color:var(--black);text-decoration:none;transition:all 0.2s;cursor:pointer;background:none;font-family:var(--sans);font-weight:400}
+.ct-link:hover{border-color:var(--black);transform:translateY(-1px)}
+footer{border-top:1px solid var(--g100);padding:24px 40px;display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto}
+.ft{font-size:12px;color:var(--g400)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.modal-bg.open{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:36px 32px;text-align:center;max-width:300px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.mb-label{font-size:11px;color:var(--g400);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.mb-name{font-size:20px;font-weight:500;color:var(--black);margin-bottom:4px}
+.mb-hint{font-size:12px;color:var(--g400);margin-bottom:20px}
+.mb-qr{width:210px;height:210px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 24px}
+.mb-close{font-size:13px;color:var(--g400);background:none;border:1px solid var(--g200);border-radius:980px;padding:9px 28px;cursor:pointer;font-family:var(--sans);transition:all 0.2s}
+.mb-close:hover{border-color:var(--g400)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:640px){nav{padding:0 20px}.nav-links{display:none}.about-grid{grid-template-columns:1fr;gap:40px}.skills-grid{grid-template-columns:1fr 1fr}.phil-cards{grid-template-columns:1fr}.exp-item{grid-template-columns:1fr;gap:6px}footer{flex-direction:column;gap:8px;text-align:center}}
+@media(max-width:400px){.skills-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#hero" class="nav-logo">王鑫 · Wang Xin</a>
+  <ul class="nav-links">
+    <li><a href="#about">关于 About</a></li>
+    <li><a href="#skills">技能 Skills</a></li>
+    <li><a href="#experience">经历 Experience</a></li>
+    <li><a href="#philosophy">理念 Philosophy</a></li>
+    <li><a href="#contact">联系 Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <p class="hero-label">AI Trainer · Portfolio</p>
+  <h1 class="hero-name">王鑫</h1>
+  <p class="hero-name-en">Wang Xin</p>
+  <p class="hero-bio">专注于 <em>AI 训练与对齐</em>，相信人机协作的未来<br>由严谨的数据与清晰的思考共同塑造。<span class="en">Focused on AI training &amp; alignment — shaping human-AI collaboration through rigorous data and clear thinking.</span></p>
+  <div class="hero-cta">
+    <a href="#skills" class="btn btn-p">查看技能 View Skills</a>
+    <a href="#contact" class="btn btn-o">联系我 Get in Touch</a>
+  </div>
+</section>
+<div class="divider"></div>
+<div class="sec" id="about">
+  <div class="sec-hd reveal"><span class="sec-num">01</span><h2 class="sec-ttl">关于我 · About</h2></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>你好，我是<strong>王鑫</strong>，一名对 AI 训练充满热情的从业者。</p>
+      <p>Hi, I'm <strong>Wang Xin</strong>. I'm passionate about shaping AI systems through thoughtful training, evaluation, and alignment work.</p>
+      <p>在过去的[X]年里，我专注于[领域]，积累了丰富的[技能/经验]。</p>
+    </div>
+    <div class="reveal">
+      <div class="belief-item"><div class="b-num">01</div><div class="b-text">数据质量决定模型边界</div><div class="b-en">Data quality defines model ceiling</div></div>
+      <div class="belief-item"><div class="b-num">02</div><div class="b-text">对齐不是约束，而是设计</div><div class="b-en">Alignment is design, not constraint</div></div>
+      <div class="belief-item"><div class="b-num">03</div><div class="b-text">人的判断力是 AI 最好的老师</div><div class="b-en">Human judgment is AI's best teacher</div></div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="sec" id="skills">
+  <div class="sec-hd reveal"><span class="sec-num">02</span><h2 class="sec-ttl">技能 · Skills</h2></div>
+  <div class="skills-grid">
+    <div class="sk-card reveal"><span class="sk-icon">✦</span><div class="sk-name">提示词工程</div><div class="sk-en">Prompt Engineering</div><div class="sk-desc">设计高质量 prompt，系统性评估模型输出，优化指令结构。</div></div>
+    <div class="sk-card reveal"><span class="sk-icon">◈</span><div class="sk-name">数据标注</div><div class="sk-en">Data Annotation</div><div class="sk-desc">精准标注训练数据，建立标注规范，保证数据一致性与质量。</div></div>
+    <div class="sk-card reveal"><span class="sk-icon">◎</span><div class="sk-name">模型评估</div><div class="sk-en">Model Evaluation</div><div class="sk-desc">设计评测框架，识别模型缺陷，提供可执行的改进反馈。</div></div>
+    <div class="sk-card reveal"><span class="sk-icon">⬡</span><div class="sk-name">RLHF / 偏好反馈</div><div class="sk-en">RLHF &amp; Preference</div><div class="sk-desc">理解人类反馈强化学习机制，参与偏好数据收集与排序任务。</div></div>
+    <div class="sk-card reveal"><span class="sk-icon">◻</span><div class="sk-name">技能待补充</div><div class="sk-en">Skill Placeholder</div><div class="sk-desc">这里可以填写你的其他相关技能。</div></div>
+    <div class="sk-card reveal"><span class="sk-icon">△</span><div class="sk-name">技能待补充</div><div class="sk-en">Skill Placeholder</div><div class="sk-desc">这里可以填写你的其他相关技能，日后告诉我替换即可。</div></div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="sec" id="experience">
+  <div class="sec-hd reveal"><span class="sec-num">03</span><h2 class="sec-ttl">经历 · Experience</h2></div>
+  <div>
+    <div class="exp-item reveal"><div class="exp-period">20XX — 至今</div><div><div class="exp-role">职位名称待填写</div><div class="exp-co">公司名称 · Company Name</div><div class="exp-desc">这里描述主要工作内容、成果与贡献。</div></div></div>
+    <div class="exp-item reveal"><div class="exp-period">20XX — 20XX</div><div><div class="exp-role">职位名称待填写</div><div class="exp-co">公司名称 · Company Name</div><div class="exp-desc">这里描述主要工作内容、成果与贡献。</div></div></div>
+    <div class="exp-item reveal"><div class="exp-period">20XX — 20XX</div><div><div class="exp-role">学校 / 专业待填写</div><div class="exp-co">学校名称 · University Name</div><div class="exp-desc">专业、学位，以及与 AI 相关的课程或研究方向。</div></div></div>
+  </div>
+</div>
+<div id="philosophy">
+  <div class="phil-inner">
+    <div class="sec-hd reveal"><span class="sec-num" style="color:#555">04</span><h2 class="sec-ttl" style="color:#f5f5f7">理念 · Philosophy</h2></div>
+    <p class="phil-q reveal">「AI 不是替代人类思考的工具，而是放大人类判断力的伙伴。」</p>
+    <p class="phil-qen reveal">"AI is not a substitute for human thinking — it is a partner that amplifies human judgment."</p>
+    <div class="phil-cards">
+      <div class="phil-card reveal"><div class="ph-num">01</div><div class="ph-ttl">以人为本的对齐</div><div class="ph-en">Human-centered Alignment</div><div class="ph-txt">好的 AI 训练始终把真实的人类需求放在首位。</div></div>
+      <div class="phil-card reveal"><div class="ph-num">02</div><div class="ph-ttl">透明与可解释</div><div class="ph-en">Transparency &amp; Clarity</div><div class="ph-txt">模型的决策过程应当可被理解，训练数据的逻辑应当清晰可追溯。</div></div>
+      <div class="phil-card reveal"><div class="ph-num">03</div><div class="ph-ttl">持续迭代的心态</div><div class="ph-en">Iterative Mindset</div><div class="ph-txt">AI 训练没有终点，每一轮反馈都是让系统更接近理想状态的机会。</div></div>
+    </div>
+  </div>
+</div>
+<div id="contact">
+  <h2 class="ct-head reveal">一起聊聊 · Let's Connect</h2>
+  <p class="ct-sub reveal">如果你对我的背景感兴趣，欢迎随时联系。</p>
+  <div class="ct-links reveal">
+    <a href="mailto:1786248593@qq.com" class="ct-link">✉ 1786248593@qq.com</a>
+    <a href="#" class="ct-link">in LinkedIn</a>
+    <button class="ct-link" onclick="document.getElementById('wm').classList.add('open')">微信 WeChat</button>
+  </div>
+</div>
+<footer>
+  <span class="ft">© 2025 王鑫 · Wang Xin</span>
+  <span class="ft">AI Trainer Portfolio</span>
+</footer>
+<div class="modal-bg" id="wm" onclick="this.classList.remove('open')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <p class="mb-label">微信 · WeChat</p>
+    <p class="mb-name">Golden³</p>
+    <p class="mb-hint">扫码添加微信</p>
+    <img class="mb-qr" src="wechat_qr.jpg" alt="WeChat QR">
+    <button class="mb-close" onclick="document.getElementById('wm').classList.remove('open')">关闭 Close</button>
+  </div>
+</div>
+<script>
+const obs=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);obs.unobserve(e.target)}})},{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
